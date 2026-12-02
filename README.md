@@ -16,6 +16,29 @@ Este repositorio contiene el firmware, los algoritmos de procesamiento numérico
 3. **Subsistema Receptor:** Microcontrolador **ESP32 / ESP32-S3** acoplado a un micrófono MEMS digital mediante interfaz **I2S** ($f_s \ge 32\text{ kHz}$), encargado de capturar y almacenar/transmitir la forma de onda cruda con marcas de tiempo confiables, sin filtrado previo.
 4. **Procesamiento Numérico (Python):** Calibración de la frecuencia de muestreo real ($f_{s,\text{real}}$), detección de arribos por correlación cruzada, refinamiento temporal sub-muestra (interpolación de Lagrange/splines y búsqueda de raíces de la derivada), cálculo de posición y análisis de propagación de errores mediante series de Taylor.
 
+## Ejecución de los scripts
+
+Ejecuta estos comandos desde la raíz del repositorio. El emisor y el receptor
+deben correr al mismo tiempo, cada uno en una terminal:
+
+```bash
+python emision/emisor_tono.py
+python recepcion/receptor_distancia.py
+```
+
+El receptor guarda cada sesión dentro de `grabaciones/` en la raíz del
+proyecto, independientemente del directorio desde el que se invoque. Para
+cambiar esa ubicación, usa `--carpeta RUTA`.
+
+La simulación se ejecuta como módulo para que Python encuentre el paquete de
+procesamiento:
+
+```bash
+python -m simulacion.simulacion_microfono
+```
+
+Sus archivos WAV generados quedan en `simulacion/`.
+
 ## Qué se midió y cómo
 
 En la prueba se usó una laptop que reprodujo un tono de 4000 Hz (con `emisor_tono.py`) y un ESP32 con micrófono que lo grabó. El ESP32 tomó 32000 muestras por segundo y las mandó al computador como números enteros de 16 bits (int16).

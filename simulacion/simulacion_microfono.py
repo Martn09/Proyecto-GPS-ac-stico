@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 from scipy.io import wavfile
 
@@ -54,13 +56,19 @@ def simular_microfono(archivo_emisor, archivo_salida, retardo_L_ms, retardo_R_ms
 
 
 if __name__ == "__main__":
+    carpeta_simulacion = Path(__file__).resolve().parent
+
     # 1. Crear las dos señales base
     pulso = crear_pulso_corto()
     chirp_lineal = crear_chirp_lineal()
     
     # 2. Guardar los archivos WAV que reproducirán los parlantes
-    idx_L, idx_R = guardar_wav_estereo("emisor_pulso_estereo.wav", pulso)
-    guardar_wav_estereo("emisor_chirp_estereo.wav", chirp_lineal)
+    archivo_emisor_pulso = carpeta_simulacion / "emisor_pulso_estereo.wav"
+    archivo_emisor_chirp = carpeta_simulacion / "emisor_chirp_estereo.wav"
+    archivo_mic_pulso = carpeta_simulacion / "sim_mic_pulso.wav"
+    archivo_mic_chirp = carpeta_simulacion / "sim_mic_chirp.wav"
+    idx_L, idx_R = guardar_wav_estereo(archivo_emisor_pulso, pulso)
+    guardar_wav_estereo(archivo_emisor_chirp, chirp_lineal)
     
     # 3. Calcular cuánto tardaría el sonido si estamos a 3 m de L y 7 m de R
     distancia_L = 3.0
@@ -73,12 +81,12 @@ if __name__ == "__main__":
     print(f"  Parlante R: {retardo_real_R:.3f} ms\n")
     
     # 4. Crear grabaciones falsas con mucho ruido (SNR = 0 dB)
-    simular_microfono("emisor_pulso_estereo.wav", "sim_mic_pulso.wav", retardo_real_L, retardo_real_R, snr_db=0)
-    simular_microfono("emisor_chirp_estereo.wav", "sim_mic_chirp.wav", retardo_real_L, retardo_real_R, snr_db=0)
+    simular_microfono(archivo_emisor_pulso, archivo_mic_pulso, retardo_real_L, retardo_real_R, snr_db=0)
+    simular_microfono(archivo_emisor_chirp, archivo_mic_chirp, retardo_real_L, retardo_real_R, snr_db=0)
     
     # 5. Probar si el algoritmo encuentra los tiempos correctos
-    medidos_pulso_L, medidos_pulso_R = medir_retardos_en_grabacion("sim_mic_pulso.wav", pulso, idx_L, idx_R)
-    medidos_chirp_L, medidos_chirp_R = medir_retardos_en_grabacion("sim_mic_chirp.wav", chirp_lineal, idx_L, idx_R)
+    medidos_pulso_L, medidos_pulso_R = medir_retardos_en_grabacion(archivo_mic_pulso, pulso, idx_L, idx_R)
+    medidos_chirp_L, medidos_chirp_R = medir_retardos_en_grabacion(archivo_mic_chirp, chirp_lineal, idx_L, idx_R)
     
     # 6. Mostrar resultados en pantalla
     print("\n--- RESULTADOS CON PULSO CORTO ---")

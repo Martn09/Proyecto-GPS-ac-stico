@@ -15,3 +15,5 @@ Este repositorio contiene el firmware, los algoritmos de procesamiento numérico
 2. **Medio Acústico:** Propagación en aire con velocidad corregida según la temperatura ambiente registrada en cada sesión ($v(T) \approx 331.3 + 0.606\,T\text{ [m/s]}$).
 3. **Subsistema Receptor:** Microcontrolador **ESP32 / ESP32-S3** acoplado a un micrófono MEMS digital mediante interfaz **I2S** ($f_s \ge 32\text{ kHz}$), encargado de capturar y almacenar/transmitir la forma de onda cruda con marcas de tiempo confiables, sin filtrado previo.
 4. **Procesamiento Numérico (Python):** Calibración de la frecuencia de muestreo real ($f_{s,\text{real}}$), detección de arribos por correlación cruzada, refinamiento temporal sub-muestra (interpolación de Lagrange/splines y búsqueda de raíces de la derivada), cálculo de posición y análisis de propagación de errores mediante series de Taylor.
+
+# 

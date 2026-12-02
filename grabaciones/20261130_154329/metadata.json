@@ -1,0 +1,17 @@
+{
+  "fecha_hora_inicio": "2026-11-30T15:43:29.540045",
+  "puerto_serie": "COM6",
+  "frecuencia_tono_hz": 4000.0,
+  "frecuencia_muestreo_hz": 32000,
+  "muestras_por_bloque": 256,
+  "baudios": 921600,
+  "distancia_inicial_m": 1.0,
+  "temperatura_c": 18.0,
+  "velocidad_sonido_m_s": 342.041837354473,
+  "signo_distancia": 1.0,
+  "corte_pasabajos_hz": 80.0,
+  "umbral_amplitud": 40.0,
+  "muestras_totales": 2010880,
+  "duracion_s": 62.84,
+  "bloques_perdidos": 0
+}

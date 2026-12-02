@@ -16,12 +16,6 @@ Este repositorio contiene el firmware, los algoritmos de procesamiento numérico
 3. **Subsistema Receptor:** Microcontrolador **ESP32 / ESP32-S3** acoplado a un micrófono MEMS digital mediante interfaz **I2S** ($f_s \ge 32\text{ kHz}$), encargado de capturar y almacenar/transmitir la forma de onda cruda con marcas de tiempo confiables, sin filtrado previo.
 4. **Procesamiento Numérico (Python):** Calibración de la frecuencia de muestreo real ($f_{s,\text{real}}$), detección de arribos por correlación cruzada, refinamiento temporal sub-muestra (interpolación de Lagrange/splines y búsqueda de raíces de la derivada), cálculo de posición y análisis de propagación de errores mediante series de Taylor.
 
-# Parte de Mathi: matemática y errores
-
-Fecha en que se escribió la predicción del error: `__________` (llenar. Tenía que ser antes de la próxima medición).
-
----
-
 ## Qué se midió y cómo
 
 En la prueba se usó una laptop que reprodujo un tono de 4000 Hz (con `emisor_tono.py`) y un ESP32 con micrófono que lo grabó. El ESP32 tomó 32000 muestras por segundo y las mandó al computador como números enteros de 16 bits (int16).

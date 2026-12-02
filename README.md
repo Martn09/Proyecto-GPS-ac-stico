@@ -82,7 +82,7 @@ También apareció un término de segundo orden (δc · δΔt), pero valió 0.01
 
 ### Temperatura
 
-La velocidad del sonido cambiaba con la temperatura. Se derivó c(T) y dio:
+La velocidad del sonido cambiaba con la temperatura, luego, se derivó c(T) y dio:
 
 - c′ = c / (2 · (273.15 + T)) = **0.587 m/s por cada °C** (un 0.17 %).
 - c″ = −c / (4 · (273.15 + T)²) = −0.001 m/s por °C².

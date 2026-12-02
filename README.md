@@ -37,7 +37,7 @@ procesamiento:
 python -m simulacion.simulacion_microfono
 ```
 
-Sus archivos WAV generados quedan en `simulacion/`.
+Los archivos WAV generados quedan en `simulacion/`.
 
 ## Qué se midió y cómo
 
